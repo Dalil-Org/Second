@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <title>Le monde du Mondial — participations à la Coupe du monde</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5ef;
+      --muted: #9da9ad;
+      --panel: #111f2a;
+      --line: rgba(224, 238, 230, .13);
+      --green: #b7ee78;
+      --green-dark: #193b30;
+      --bg: #07131f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 8%, rgba(32, 77, 63, .28), transparent 35rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button, select { font: inherit; }
+    button { color: inherit; }
+
+    .page {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 26px clamp(16px, 4vw, 56px) 32px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 46px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(183, 238, 120, .5);
+      border-radius: 50%;
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .edition {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .intro { max-width: 720px; margin-bottom: 28px; }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 670px;
+      margin: 0;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 span { color: var(--green); }
+
+    .intro-copy {
+      max-width: 550px;
+      margin: 19px 0 0;
+      color: #b1bdc0;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 26px 0 12px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-label {
+      position: relative;
+      display: block;
+    }
+
+    .search-label::before {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      color: #829195;
+      content: "⌕";
+      font-size: 20px;
+      line-height: 1;
+      transform: translateY(-55%);
+      pointer-events: none;
+    }
+
+    select, .quiet-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(17, 31, 42, .88);
+      color: var(--ink);
+      outline: none;
+    }
+
+    select {
+      width: min(300px, 68vw);
+      padding: 0 35px 0 38px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .select-wrap::after {
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      width: 7px;
+      height: 7px;
+      border-right: 1px solid #aeb9ba;
+      border-bottom: 1px solid #aeb9ba;
+      content: "";
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .select-wrap { position: relative; }
+
+    .quiet-button {
+      padding: 0 14px;
+      color: #c3ccca;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      transition: border-color .2s, color .2s;
+    }
+
+    .quiet-button:hover, .quiet-button:focus-visible {
+      border-color: rgba(183, 238, 120, .55);
+      color: var(--green);
+    }
+
+    .stage {
+      display: grid;
+      min-height: 590px;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #0c1923;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .23);
+    }
+
+    .map-wrap { position: relative; min-height: 590px; }
+    #map { width: 100%; height: 100%; min-height: 590px; background: #101f2a; }
+
+    .map-loading {
+      position: absolute;
+      z-index: 500;
+      top: 14px;
+      left: 14px;
+      max-width: min(460px, calc(100% - 28px));
+      padding: 9px 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      background: rgba(7, 19, 31, .9);
+      color: #c6d0cd;
+      font-size: 12px;
+      line-height: 1.45;
+      backdrop-filter: blur(8px);
+    }
+
+    .map-legend {
+      position: absolute;
+      z-index: 400;
+      bottom: 17px;
+      left: 17px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      background: rgba(7, 19, 31, .88);
+      color: #c3cecb;
+      font-size: 11px;
+      backdrop-filter: blur(8px);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--green);
+    }
+
+    .details {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border-left: 1px solid var(--line);
+      background: linear-gradient(160deg, rgba(20, 39, 49, .96), rgba(11, 25, 35, .98));
+    }
+
+    .details-head {
+      min-height: 200px;
+      padding: 27px 24px 22px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 16%, rgba(183, 238, 120, .13), transparent 7rem);
+    }
+
+    .details-kicker {
+      margin: 0 0 13px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .country-name {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 680;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .appearances {
+      margin: 10px 0 0;
+      color: #aab8b7;
+      font-size: 12px;
+    }
+
+    .appearances strong {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .history {
+      flex: 1;
+      padding: 21px 24px;
+    }
+
+    .history-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0 0 14px;
+      color: #aab8b7;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .year-chip {
+      padding: 7px 9px;
+      border: 1px solid rgba(183, 238, 120, .2);
+      border-radius: 6px;
+      background: rgba(183, 238, 120, .08);
+      color: #d7edc1;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-note {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      max-width: 205px;
+      margin: 0;
+      color: #9caaa9;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .details-footer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fifa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .fifa-link:hover { text-decoration: underline; }
+    .fifa-link::after { content: "↗"; font-size: 14px; }
+
+    .source-note {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 17px 2px 0;
+      color: #859397;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .source-note p { max-width: 780px; margin: 0; }
+    .source-note a { color: #a5b2b1; }
+
+    .leaflet-container { font-family: inherit; }
+    .leaflet-tile-pane { filter: grayscale(1) brightness(.66) contrast(1.05); }
+    .leaflet-control-attribution {
+      background: rgba(7, 19, 31, .8) !important;
+      color: #9eaaa9 !important;
+      font-size: 9px !important;
+    }
+    .leaflet-control-attribution a { color: #b7ee78 !important; }
+    .leaflet-control-zoom a {
+      border-color: rgba(255,255,255,.12) !important;
+      background: #12222c !important;
+      color: #e9f1e8 !important;
+    }
+    .leaflet-interactive:focus { outline: none; }
+
+    @media (max-width: 930px) {
+      .stage { grid-template-columns: minmax(0, 1fr) 280px; }
+      .details-head, .history, .details-footer { padding-right: 19px; padding-left: 19px; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding-top: 18px; }
+      .topline { margin-bottom: 37px; }
+      .edition { font-size: 9px; }
+      .toolbar { align-items: stretch; }
+      .toolbar-left { flex: 1; }
+      .select-wrap, .search-label { width: 100%; }
+      .toolbar-right { flex: 0 0 auto; }
+      .quiet-button { padding: 0 10px; }
+      .stage { grid-template-columns: 1fr; }
+      .map-wrap, #map { min-height: 420px; }
+      .details { border-top: 1px solid var(--line); border-left: 0; }
+      .details-head { min-height: 150px; }
+      .history { min-height: 125px; }
+      .source-note { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 420px) {
+      .edition { max-width: 90px; text-align: right; line-height: 1.5; }
+      .toolbar { flex-wrap: wrap; }
+      .toolbar-left { flex-basis: 100%; }
+      .toolbar-right { justify-content: flex-end; width: 100%; }
+      .map-wrap, #map { min-height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topline">
+      <a class="brand" href="#" aria-label="Le monde du Mondial, accueil">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        Le monde du Mondial
+      </a>
+      <span class="edition">Archives masculines · 1930–2026</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Une histoire de nations</p>
+      <h1 id="page-title">Le Mondial, <span>pays par pays.</span></h1>
+      <p class="intro-copy">Explorez les continents et sélectionnez un pays pour retrouver ses participations à la Coupe du monde de la FIFA.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label class="search-label select-wrap">
+          <span class="sr-only" hidden>Rechercher une sélection</span>
+          <select id="country-select" aria-label="Choisir une sélection" disabled>
+            <option value="">Chargement des sélections…</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <button class="quiet-button" id="reset-view" type="button">Vue monde</button>
+      </div>
+    </div>
+
+    <section class="stage" aria-label="Carte interactive et historique des participations">
+      <div class="map-wrap">
+        <div id="map" aria-label="Carte du monde interactive"></div>
+        <div class="map-loading" id="map-status" role="status" aria-live="polite">Chargement de la carte et des archives…</div>
+        <div class="map-legend"><span class="legend-dot" aria-hidden="true"></span> Pays ayant participé</div>
+      </div>
+
+      <aside class="details" aria-live="polite">
+        <div class="details-head">
+          <p class="details-kicker">Historique des participations</p>
+          <h2 class="country-name" id="country-name">À vous de choisir</h2>
+          <p class="appearances" id="appearance-count">—</p>
+        </div>
+        <div class="history">
+          <h3 class="history-title"><span>Éditions disputées</span><span id="year-range"></span></h3>
+          <ul class="history-list" id="history-list"></ul>
+          <p class="empty-state" id="empty-state">Cliquez sur un pays en vert sur la carte, ou choisissez une sélection dans la liste.</p>
+          <p class="history-note" id="history-note" hidden></p>
+        </div>
+        <footer class="details-footer">
+          <a class="fifa-link" href="https://www.fifa.com/tournaments/mens/worldcup" target="_blank" rel="noopener noreferrer">Consulter les archives FIFA</a>
+        </footer>
+      </aside>
+    </section>
+
+    <footer class="source-note">
+      <p>Les participations affichées sont déduites des équipes engagées à chaque édition. Les archives de match sont fournies par <a href="https://github.com/openfootball/worldcup" target="_blank" rel="noopener noreferrer">openfootball/worldcup</a> ; consultez les <a href="https://www.fifa.com/tournaments/mens/worldcup" target="_blank" rel="noopener noreferrer">archives officielles de la FIFA</a> pour référence. Les éditions historiques utilisent le nom de pays de leur époque.</p>
+      <p>Carte : OpenStreetMap · Natural Earth</p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (() => {
+      const editions = [
+        [1930, "1930--uruguay"], [1934, "1934--italy"], [1938, "1938--france"],
+        [1950, "1950--brazil"], [1954, "1954--switzerland"], [1958, "1958--sweden"],
+        [1962, "1962--chile"], [1966, "1966--england"], [1970, "1970--mexico"],
+        [1974, "1974--west_germany"], [1978, "1978--argentina"], [1982, "1982--spain"],
+        [1986, "1986--mexico"], [1990, "1990--italy"], [1994, "1994--usa"],
+        [1998, "1998--france"], [2002, "2002--south_korea-n-japan"], [2006, "2006--germany"],
+        [2010, "2010--south_africa"], [2014, "2014--brazil"], [2018, "2018--russia"],
+        [2022, "2022--qatar"], [2026, "2026--canada-usa-mexico"]
+      ];
+      const geoJsonUrl = "https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson";
+      const sourceBase = "https://raw.githubusercontent.com/openfootball/worldcup/master/";
+      const aliasNames = {
+        "united states": "usa", "united states of america": "usa", "u s a": "usa",
+        "korea republic": "south korea", "republic of korea": "south korea",
+        "ir iran": "iran", "cote d ivoire": "ivory coast", "cote d’ivoire": "ivory coast",
+        "turkiye": "turkey", "czech republic": "czechia", "czechoslovakia": "czechia",
+        "ussr": "russia", "soviet union": "russia",
+        "west germany": "germany", "east germany": "germany", "german dr": "germany",
+        "serbia and montenegro": "serbia", "yugoslavia": "serbia",
+        "zaire": "congo dr", "dr congo": "congo dr", "democratic republic of the congo": "congo dr",
+        "congo, democratic republic of the": "congo dr",
+        "england": "united kingdom", "scotland": "united kingdom",
+        "wales": "united kingdom", "northern ireland": "united kingdom",
+        "dutch east indies": "indonesia", "indonesia (dutch east indies)": "indonesia",
+        "cape verde": "cabo verde", "bosnia & herzegovina": "bosnia and herzegovina",
+        "bosnia herzegovina": "bosnia and herzegovina", "united arab emirates": "uae",
+        "uae": "united arab emirates", "curacao": "curacao"
+      };
+      const mapStatus = document.getElementById("map-status");
+      const select = document.getElementById("country-select");
+      const regionNames = new Intl.DisplayNames(["fr"], { type: "region" });
+      const historyList = document.getElementById("history-list");
+      const nameElement = document.getElementById("country-name");
+      const countElement = document.getElementById("appearance-count");
+      const emptyState = document.getElementById("empty-state");
+      const yearRange = document.getElementById("year-range");
+      const historyNote = document.getElementById("history-note");
+      const map = L.map("map", { zoomControl: true, minZoom: 2, maxZoom: 7, worldCopyJump: true })
+        .setView([22, 8], 2);
+      const countryRecords = new Map();
+      let geoLayer;
+      let selectedLayer;
+      let mapReady = false;
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19
+      }).addTo(map);
+
+      function normalize(value) {
+        const cleaned = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+        return aliasNames[cleaned] || cleaned;
+      }
+
+      function plainName(value) {
+        return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      }
+
+      function extractTeams(text) {
+        const teams = new Set();
+        for (const match of text.matchAll(/^(?:Group|Pool)\s+[^|]+\|\s*(.+)$/gim)) {
+          match[1].trim().split(/\s{2,}/).filter(Boolean).forEach(team => teams.add(team.trim()));
+        }
+        if (teams.size) return [...teams];
+
+        for (const line of text.split(/\r?\n/)) {
+          if (!line.includes("@")) continue;
+          const match = line.match(/^\s*(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+a\.e\.t\.)?(?:\s+\([^)]*\))?\s+(.+?)\s+@/);
+          if (match) {
+            teams.add(match[1].trim());
+            teams.add(match[4].trim());
+          }
+        }
+        return [...teams];
+      }
+
+      async function loadEditions() {
+        const results = await Promise.all(editions.map(async ([year, folder]) => {
+          const response = await fetch(`${sourceBase}${folder}/cup.txt`);
+          if (!response.ok) throw new Error(`Impossible de charger l’édition ${year} (HTTP ${response.status}).`);
+          const teams = extractTeams(await response.text());
+          const withdrewBeforeTheTournament = year === 1950 ? new Set(["France", "India"]) : new Set();
+          return { year, teams: teams.filter(team => !withdrewBeforeTheTournament.has(team)) };
+        }));
+
+        for (const { year, teams } of results) {
+          for (const team of teams) {
+            const key = normalize(team);
+            if (!key) continue;
+            if (!countryRecords.has(key)) countryRecords.set(key, { name: team, appearances: [] });
+            const record = countryRecords.get(key);
+            record.appearances.push({ year, team });
+          }
+        }
+      }
+
+      function featureName(feature) {
+        const props = feature.properties || {};
+        return props.ADMIN || props.name || props.NAME || props.NAME_EN || props.formal_en || "";
+      }
+
+      function localizedFeatureName(feature) {
+        const props = feature.properties || {};
+        const code = props["ISO3166-1-Alpha-2"] || props.ISO_A2 || props.ISO_A2_EH;
+        if (typeof code === "string" && /^[A-Za-z]{2}$/.test(code)) {
+          const localized = regionNames.of(code.toUpperCase());
+          if (localized && localized !== code.toUpperCase()) return localized;
+        }
+        return featureName(feature);
+      }
+
+      function recordForFeature(feature) {
+        const key = normalize(featureName(feature));
+        if (countryRecords.has(key)) return countryRecords.get(key);
+        const alternateNames = feature.properties || {};
+        for (const value of Object.values(alternateNames)) {
+          if (typeof value !== "string") continue;
+          const record = countryRecords.get(normalize(value));
+          if (record) return record;
+        }
+        return null;
+      }
+
+      function baseStyle(feature) {
+        const record = recordForFeature(feature);
+        return {
+          color: record ? "#607d67" : "#33434b",
+          weight: .7,
+          opacity: .8,
+          fillColor: record ? "#8fcb6d" : "#20313a",
+          fillOpacity: record ? .72 : .68
+        };
+      }
+
+      function highlight(layer) {
+        if (selectedLayer && selectedLayer !== layer) geoLayer.resetStyle(selectedLayer);
+        selectedLayer = layer;
+        layer.setStyle({ color: "#e5ffbd", weight: 1.8, fillColor: "#c5f58a", fillOpacity: .96 });
+        if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) layer.bringToFront();
+      }
+
+      function displayCountry(record, mapName, layer, canonicalName) {
+        highlight(layer);
+        select.value = normalize(canonicalName);
+        nameElement.textContent = mapName;
+        countElement.innerHTML = `<strong>${record.appearances.length}</strong> ${record.appearances.length === 1 ? "participation" : "participations"}`;
+        historyList.replaceChildren();
+        const sortedYears = [...new Set(record.appearances.map(appearance => appearance.year))].sort((a, b) => a - b);
+        for (const year of sortedYears) {
+          const teams = [...new Set(record.appearances
+            .filter(appearance => appearance.year === year)
+            .map(appearance => appearance.team))];
+          const item = document.createElement("li");
+          item.className = "year-chip";
+          const hasAlternateTeamName = teams.some(team => plainName(team) !== plainName(canonicalName));
+          item.textContent = hasAlternateTeamName ? `${year} · ${teams.join(" / ")}` : year;
+          item.title = `${teams.join(" / ")} · Coupe du monde ${year}`;
+          historyList.append(item);
+        }
+        yearRange.textContent = sortedYears.length ? `${sortedYears[0]}–${sortedYears[sortedYears.length - 1]}` : "";
+        emptyState.hidden = true;
+        const includesHistoricNames = record.appearances.some(appearance =>
+          plainName(appearance.team) !== plainName(canonicalName)
+        );
+        historyNote.textContent = includesHistoricNames
+          ? "Les équipes historiques sont regroupées sous leur territoire actuel. Les noms d’équipe sont précisés à côté des années."
+          : "";
+        historyNote.hidden = !includesHistoricNames;
+        map.closePopup();
+      }
+
+      function handleFeature(feature, layer) {
+        const name = featureName(feature);
+        const record = recordForFeature(feature);
+        layer.on({
+          mouseover(event) {
+            if (record && event.target !== selectedLayer) {
+              event.target.setStyle({ color: "#d9f3bc", weight: 1.3, fillOpacity: .9 });
+            }
+          },
+          mouseout(event) {
+            if (event.target !== selectedLayer) geoLayer.resetStyle(event.target);
+          },
+          click() {
+            if (record) displayCountry(record, localizedFeatureName(feature), layer, name);
+            else {
+              map.closePopup();
+              const message = document.createElement("span");
+              message.style.color = "#17232a";
+              message.textContent = `${name}: aucune participation enregistrée.`;
+              L.popup({ closeButton: false, offset: [0, -4] })
+                .setLatLng(layer.getBounds().getCenter())
+                .setContent(message)
+                .openOn(map);
+            }
+          }
+        });
+      }
+
+      function populateSelect() {
+        const features = geoLayer.getLayers()
+          .map(layer => ({
+            layer,
+            name: featureName(layer.feature),
+            displayName: localizedFeatureName(layer.feature),
+            record: recordForFeature(layer.feature)
+          }))
+          .filter(item => item.record)
+          .sort((a, b) => a.displayName.localeCompare(b.displayName, "fr"));
+        select.replaceChildren(new Option("Choisir un pays…", ""));
+        for (const item of features) {
+          const option = new Option(item.displayName, normalize(item.name));
+          select.add(option);
+        }
+        select.disabled = false;
+        select.addEventListener("change", () => {
+          const selected = features.find(item => normalize(item.name) === select.value);
+          if (!selected) return;
+          displayCountry(selected.record, selected.displayName, selected.layer, selected.name);
+          map.fitBounds(selected.layer.getBounds(), { padding: [35, 35], maxZoom: 5 });
+        });
+      }
+
+      async function loadMap() {
+        const response = await fetch(geoJsonUrl);
+        if (!response.ok) throw new Error(`Impossible de charger la carte (HTTP ${response.status}).`);
+        const geography = await response.json();
+        geoLayer = L.geoJSON(geography, { style: baseStyle, onEachFeature: handleFeature }).addTo(map);
+        map.fitBounds(geoLayer.getBounds(), { padding: [10, 10] });
+        mapReady = true;
+        populateSelect();
+      }
+
+      document.getElementById("reset-view").addEventListener("click", () => {
+        if (geoLayer) map.fitBounds(geoLayer.getBounds(), { padding: [10, 10] });
+        select.value = "";
+        if (selectedLayer) geoLayer.resetStyle(selectedLayer);
+        selectedLayer = null;
+        nameElement.textContent = "À vous de choisir";
+        countElement.textContent = "—";
+        historyList.replaceChildren();
+        yearRange.textContent = "";
+        historyNote.hidden = true;
+        emptyState.hidden = false;
+      });
+
+      async function start() {
+        if (!window.L) {
+          mapStatus.textContent = "La bibliothèque cartographique n’a pas pu être chargée. Vérifiez votre connexion, puis rechargez la page.";
+          return;
+        }
+        try {
+          await loadEditions();
+          await loadMap();
+          mapStatus.hidden = true;
+        } catch (error) {
+          console.error(error);
+          mapStatus.textContent = `${error.message} Vérifiez votre connexion internet puis rechargez la page.`;
+          if (!mapReady) mapStatus.setAttribute("role", "alert");
+        }
+      }
+
+      start();
+    })();
+  </script>
+</body>
+</html>
