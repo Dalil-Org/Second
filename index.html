@@ -313,13 +313,264 @@
     }
 
     .year-chip {
+      display: inline-flex;
       padding: 7px 9px;
       border: 1px solid rgba(183, 238, 120, .2);
       border-radius: 6px;
       background: rgba(183, 238, 120, .08);
       color: #d7edc1;
+      cursor: pointer;
       font-size: 12px;
       font-variant-numeric: tabular-nums;
+      transition: border-color .2s, background .2s;
+    }
+
+    .year-chip:hover, .year-chip:focus-visible, .year-chip[aria-pressed="true"] {
+      border-color: rgba(183, 238, 120, .65);
+      background: rgba(183, 238, 120, .17);
+      outline: none;
+    }
+
+    .matches-panel {
+      margin-top: 21px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+
+    .matches-title {
+      margin: 0 0 12px;
+      color: #aab8b7;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .match-list {
+      display: grid;
+      gap: 9px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .match-item {
+      border: 1px solid rgba(224, 238, 230, .09);
+      border-radius: 7px;
+      background: rgba(7, 19, 31, .35);
+      overflow: hidden;
+    }
+
+    .match-toggle {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .match-toggle:hover, .match-toggle:focus-visible, .match-toggle[aria-expanded="true"] {
+      background: rgba(183, 238, 120, .06);
+      outline: none;
+    }
+
+    .match-score {
+      display: block;
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .match-meta {
+      display: block;
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .match-action {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .match-details {
+      padding: 0 10px 12px;
+      border-top: 1px solid rgba(224, 238, 230, .08);
+    }
+
+    .match-team-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .match-team {
+      padding-top: 11px;
+    }
+
+    .match-team + .match-team {
+      border-top: 1px solid rgba(224, 238, 230, .08);
+    }
+
+    .match-team-name {
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .player-group { margin-top: 10px; }
+
+    .player-group-title, .goal-title {
+      margin: 0 0 6px;
+      color: #aab8b7;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .player-list, .goal-list {
+      display: grid;
+      gap: 4px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .player-list li, .goal-list li {
+      color: #d3ddda;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .player-number, .goal-minute {
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .goal-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(224, 238, 230, .08);
+    }
+
+    .match-video-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(224, 238, 230, .08);
+    }
+
+    .match-video-title {
+      margin: 0 0 8px;
+      color: #aab8b7;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .match-video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .match-video-link {
+      padding: 6px 8px;
+      border: 1px solid rgba(183, 238, 120, .25);
+      border-radius: 6px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .match-video-play {
+      background: rgba(183, 238, 120, .08);
+      cursor: pointer;
+    }
+
+    .match-video-link:hover, .match-video-link:focus-visible,
+    .match-video-play:hover, .match-video-play:focus-visible {
+      border-color: rgba(183, 238, 120, .65);
+      background: rgba(183, 238, 120, .06);
+      outline: none;
+    }
+
+    .video-dialog {
+      width: min(900px, calc(100vw - 28px));
+      max-height: calc(100vh - 28px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(224, 238, 230, .2);
+      border-radius: 14px;
+      background: #0c1923;
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+    }
+
+    .video-dialog::backdrop { background: rgba(1, 8, 14, .82); }
+    .video-dialog-content { padding: clamp(16px, 3vw, 26px); }
+    .video-dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .video-dialog-title { margin: 0; font-size: clamp(18px, 3vw, 24px); }
+    .video-dialog-close {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .video-dialog-close:hover, .video-dialog-close:focus-visible {
+      border-color: rgba(183, 238, 120, .65);
+      color: var(--green);
+    }
+    .video-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 8px;
+      background: #000;
+    }
+    .video-dialog-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .video-dialog-link { color: var(--green); }
+
+    .match-detail-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .matches-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
     }
 
     .history-note {
@@ -369,7 +620,6 @@
     .source-note a { color: #a5b2b1; }
 
     .leaflet-container { font-family: inherit; }
-    .leaflet-tile-pane { filter: grayscale(1) brightness(.66) contrast(1.05); }
     .leaflet-control-attribution {
       background: rgba(7, 19, 31, .8) !important;
       color: #9eaaa9 !important;
@@ -427,7 +677,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">Une histoire de nations</p>
       <h1 id="page-title">Le Mondial, <span>pays par pays.</span></h1>
-      <p class="intro-copy">Explorez les continents et sélectionnez un pays pour retrouver ses participations à la Coupe du monde de la FIFA.</p>
+      <p class="intro-copy">Explorez les continents, sélectionnez un pays et cliquez sur une édition pour retrouver ses matchs à la Coupe du monde de la FIFA.</p>
     </section>
 
     <div class="toolbar">
@@ -462,6 +712,11 @@
           <ul class="history-list" id="history-list"></ul>
           <p class="empty-state" id="empty-state">Cliquez sur un pays en vert sur la carte, ou choisissez une sélection dans la liste.</p>
           <p class="history-note" id="history-note" hidden></p>
+          <section class="matches-panel" id="matches-panel" aria-live="polite" hidden>
+            <h4 class="matches-title" id="matches-title">Matchs joués</h4>
+            <ul class="match-list" id="match-list"></ul>
+            <p class="matches-empty" id="matches-empty"></p>
+          </section>
         </div>
         <footer class="details-footer">
           <a class="fifa-link" href="https://www.fifa.com/tournaments/mens/worldcup" target="_blank" rel="noopener noreferrer">Consulter les archives FIFA</a>
@@ -470,10 +725,21 @@
     </section>
 
     <footer class="source-note">
-      <p>Les participations affichées sont déduites des équipes engagées à chaque édition. Les archives de match sont fournies par <a href="https://github.com/openfootball/worldcup" target="_blank" rel="noopener noreferrer">openfootball/worldcup</a> ; consultez les <a href="https://www.fifa.com/tournaments/mens/worldcup" target="_blank" rel="noopener noreferrer">archives officielles de la FIFA</a> pour référence. Les éditions historiques utilisent le nom de pays de leur époque.</p>
-      <p>Carte : OpenStreetMap · Natural Earth</p>
+      <p>Les participations et résultats proviennent d’<a href="https://github.com/openfootball/worldcup" target="_blank" rel="noopener noreferrer">openfootball/worldcup</a>. Les compositions et événements des matchs sont fournis par <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">ESPN</a> ; les résumés disponibles sont lus dans le site via YouTube, avec des recherches officielles FIFA et L’Équipe en complément.</p>
+      <p>Carte : Natural Earth</p>
     </footer>
   </main>
+
+  <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+    <div class="video-dialog-content">
+      <header class="video-dialog-header">
+        <h2 class="video-dialog-title" id="video-dialog-title">Résumé vidéo</h2>
+        <button class="video-dialog-close" id="video-dialog-close" type="button">Fermer</button>
+      </header>
+      <iframe class="video-frame" id="video-frame" title="Lecteur du résumé vidéo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="video-dialog-note" id="video-dialog-note"></p>
+    </div>
+  </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -490,6 +756,7 @@
       ];
       const geoJsonUrl = "https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson";
       const sourceBase = "https://raw.githubusercontent.com/openfootball/worldcup/master/";
+      const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/";
       const aliasNames = {
         "united states": "usa", "united states of america": "usa", "u s a": "usa",
         "korea republic": "south korea", "republic of korea": "south korea",
@@ -507,6 +774,13 @@
         "bosnia herzegovina": "bosnia and herzegovina", "united arab emirates": "uae",
         "uae": "united arab emirates", "curacao": "curacao"
       };
+      const matchVideoCatalog = new Map([
+        ["2022|argentina|france", {
+          id: "zhEWqfP6V_w",
+          durationSeconds: 128,
+          source: "FIFA"
+        }]
+      ]);
       const mapStatus = document.getElementById("map-status");
       const select = document.getElementById("country-select");
       const regionNames = new Intl.DisplayNames(["fr"], { type: "region" });
@@ -516,23 +790,93 @@
       const emptyState = document.getElementById("empty-state");
       const yearRange = document.getElementById("year-range");
       const historyNote = document.getElementById("history-note");
+      const matchesPanel = document.getElementById("matches-panel");
+      const matchesTitle = document.getElementById("matches-title");
+      const matchList = document.getElementById("match-list");
+      const matchesEmpty = document.getElementById("matches-empty");
+      const videoDialog = document.getElementById("video-dialog");
+      const videoDialogTitle = document.getElementById("video-dialog-title");
+      const videoDialogClose = document.getElementById("video-dialog-close");
+      const videoFrame = document.getElementById("video-frame");
+      const videoDialogNote = document.getElementById("video-dialog-note");
       const map = L.map("map", { zoomControl: true, minZoom: 2, maxZoom: 7, worldCopyJump: true })
         .setView([22, 8], 2);
       const countryRecords = new Map();
+      const scoreboardCache = new Map();
+      const matchDetailsCache = new Map();
       let geoLayer;
       let selectedLayer;
       let mapReady = false;
-
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19
-      }).addTo(map);
 
       function normalize(value) {
         const cleaned = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
           .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
         return aliasNames[cleaned] || cleaned;
       }
+
+      function matchVideoKey(match) {
+        return `${match.year}|${[normalize(match.team), normalize(match.opponent)].sort().join("|")}`;
+      }
+
+      function formatVideoDuration(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = String(seconds % 60).padStart(2, "0");
+        return `${minutes}:${remainingSeconds}`;
+      }
+
+      function openMatchVideo(match, video) {
+        const query = `${match.year} FIFA World Cup ${match.team} ${match.opponent} highlights`;
+        const searchUrl = `https://www.youtube.com/@FIFA/search?query=${encodeURIComponent(query)}`;
+        videoDialogTitle.textContent = `${match.team} – ${match.opponent} · ${match.year}`;
+        videoFrame.title = `Résumé vidéo : ${match.team} – ${match.opponent}, ${match.year}`;
+        videoDialogNote.replaceChildren();
+
+        if (window.location.protocol === "file:") {
+          videoFrame.hidden = true;
+          videoDialogNote.append(document.createTextNode("YouTube ne permet pas toujours la lecture intégrée lorsque le site est ouvert directement comme fichier. "));
+          const link = document.createElement("a");
+          link.className = "video-dialog-link";
+          link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Ouvrir cette vidéo sur YouTube";
+          videoDialogNote.append(link);
+        } else {
+          videoFrame.hidden = false;
+          videoFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?rel=0`;
+          videoDialogNote.append(document.createTextNode(`Source : ${video.source}. Durée annoncée : ${formatVideoDuration(video.durationSeconds)}. Si la lecture intégrée est bloquée, `));
+          const watchLink = document.createElement("a");
+          watchLink.className = "video-dialog-link";
+          watchLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+          watchLink.target = "_blank";
+          watchLink.rel = "noopener noreferrer";
+          watchLink.textContent = "ouvrez cette vidéo sur YouTube";
+          videoDialogNote.append(watchLink, document.createTextNode(" ou "));
+          const link = document.createElement("a");
+          link.className = "video-dialog-link";
+          link.href = searchUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "consultez la recherche FIFA";
+          videoDialogNote.append(link, document.createTextNode("."));
+        }
+        videoDialog.showModal();
+      }
+
+      videoDialogClose.addEventListener("click", () => videoDialog.close());
+      videoDialog.addEventListener("close", () => {
+        videoFrame.src = "about:blank";
+        videoFrame.hidden = false;
+      });
+      videoDialog.addEventListener("click", event => {
+        if (event.target === videoDialog) videoDialog.close();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && videoDialog.open) {
+          event.preventDefault();
+          videoDialog.close();
+        }
+      });
 
       function plainName(value) {
         return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -557,22 +901,400 @@
         return [...teams];
       }
 
+      function extractMatches(text) {
+        const matches = [];
+        let currentDate = "";
+        let currentStage = "Coupe du monde";
+        const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+        const datePattern = new RegExp(
+          `^\\s*((?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+)?(?:${monthNames})\\s+\\d{1,2}|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)?\\s*\\d{1,2}\\s+(?:${monthNames}))\\b\\s*(.*)$`,
+          "i"
+        );
+
+        for (const line of text.split(/\r?\n/)) {
+          const heading = line.match(/^\s*[▪#]+\s*(.+)$/);
+          if (heading && !/^matchday\b/i.test(heading[1])) currentStage = heading[1].trim();
+
+          let matchLine = line;
+          const dateMatch = line.match(datePattern);
+          if (dateMatch) {
+            currentDate = dateMatch[1].trim();
+            matchLine = dateMatch[2];
+            if (!matchLine.trim()) continue;
+          }
+
+          if (!matchLine.includes("@")) continue;
+          matchLine = matchLine.replace(/^\s*(?:\(\d+\)\s*)?\d{1,2}:\d{2}(?:\s+UTC[+-]\d+)?\s+/, "");
+          const scorePattern = /^\s*(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+a\.e\.t\.?(?:\s*\([^)]*\))?)?(?:,\s*(\d+)\s*-\s*(\d+)\s*pen\.)?(?:\s+\([^)]*\))?\s+(.+?)\s+@\s*(.+?)\s*$/i;
+          const versusPattern = /^\s*(.+?)\s+v\s+(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+a\.e\.t\.)?(?:\s+\([^)]*\))?\s+@\s*(.+?)\s*$/i;
+          const scoreMatch = matchLine.match(scorePattern);
+          const versusMatch = matchLine.match(versusPattern);
+          if (versusMatch) {
+            matches.push({
+              home: versusMatch[1].trim(),
+              away: versusMatch[2].trim(),
+              homeScore: versusMatch[3],
+              awayScore: versusMatch[4],
+              venue: versusMatch[5].replace(/\s+#.*$/, "").trim(),
+              penaltyHome: null,
+              penaltyAway: null,
+              date: currentDate,
+              stage: currentStage
+            });
+          } else if (scoreMatch) {
+            matches.push({
+              home: scoreMatch[1].trim(),
+              homeScore: scoreMatch[2],
+              awayScore: scoreMatch[3],
+              away: scoreMatch[6].trim(),
+              venue: scoreMatch[7].replace(/\s+#.*$/, "").trim(),
+              penaltyHome: scoreMatch[4] || null,
+              penaltyAway: scoreMatch[5] || null,
+              date: currentDate,
+              stage: currentStage
+            });
+          }
+        }
+        return matches;
+      }
+
+      function matchDateKey(date, year) {
+        const withoutWeekday = date.replace(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+/i, "");
+        const months = {
+          jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
+          may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7,
+          sep: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
+        };
+        const monthFirst = withoutWeekday.match(/^([A-Za-z]+)\s+(\d{1,2})$/);
+        const dayFirst = withoutWeekday.match(/^(\d{1,2})\s+([A-Za-z]+)$/);
+        const month = monthFirst?.[1] || dayFirst?.[2];
+        const day = Number(monthFirst?.[2] || dayFirst?.[1]);
+        const monthIndex = month ? months[month.toLowerCase()] : undefined;
+        if (monthIndex === undefined || !day) return "";
+        return new Date(Date.UTC(year, monthIndex, day)).toISOString().slice(0, 10);
+      }
+
+      function formatMatchDate(date, year) {
+        const key = matchDateKey(date, year);
+        if (!key) return date ? `${date} ${year}` : String(year);
+        return new Date(`${key}T00:00:00Z`).toLocaleDateString("fr-FR", {
+          day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+        });
+      }
+
+      function localizeStage(stage) {
+        return stage
+          .replace(/^Group\s+/i, "Groupe ")
+          .replace(/^Round of 32$/i, "Seizièmes de finale")
+          .replace(/^Round of 16$/i, "Huitièmes de finale")
+          .replace(/^Quarter-finals?$/i, "Quarts de finale")
+          .replace(/^Semi-finals?$/i, "Demi-finales")
+          .replace(/^(?:Match for third place|Third-place match)$/i, "Match pour la 3e place")
+          .replace(/^Group\s+(.+?)\s+Play-off$/i, "Barrages · Groupe $1");
+      }
+
+      async function scoreboardForYear(year) {
+        let request = scoreboardCache.get(year);
+        if (!request) {
+          request = fetch(`${espnBase}scoreboard?dates=${year}&limit=1000`)
+            .then(response => {
+              if (!response.ok) throw new Error(`Impossible de charger les matchs ESPN (HTTP ${response.status}).`);
+              return response.json();
+            })
+            .then(data => {
+              if (!Array.isArray(data.events)) throw new Error(`Aucun calendrier exploitable pour l’édition ${year}.`);
+              return data.events;
+            });
+          scoreboardCache.set(year, request);
+        }
+        try {
+          return await request;
+        } catch (error) {
+          scoreboardCache.delete(year);
+          throw error;
+        }
+      }
+
+      function matchDetailsFromSummary(summary) {
+        const teams = (summary.rosters || []).map(entry => ({
+          id: String(entry.team.id),
+          name: entry.team.displayName,
+          players: (entry.roster || []).map(player => {
+            const appearance = player.stats?.find(stat => stat.name === "appearances");
+            const appeared = Number(appearance?.value ?? appearance?.displayValue) > 0;
+            return {
+              name: player.athlete?.displayName || "Nom indisponible",
+              number: player.jersey,
+              starter: Boolean(player.starter),
+              entered: !player.starter && (Boolean(player.subbedIn) || appeared)
+            };
+          })
+        }));
+        const teamNames = new Map(teams.map(team => [team.id, team.name]));
+        const goals = (summary.keyEvents || [])
+          .filter(event => event.scoringPlay && !event.shootout)
+          .map(event => ({
+            scorer: event.participants?.[0]?.athlete?.displayName || "Buteur non identifié",
+            team: teamNames.get(String(event.team?.id)) || "",
+            minute: event.clock?.displayValue || "",
+            ownGoal: /own goal/i.test(event.type?.text || event.text || ""),
+            penalty: /penalty/i.test(event.type?.text || "")
+          }));
+        return { teams, goals };
+      }
+
+      async function detailsForMatch(match) {
+        const events = await scoreboardForYear(match.year);
+        const teamKeys = [normalize(match.team), normalize(match.opponent)].sort();
+        const candidates = events.filter(event => {
+          const competitors = event.competitions?.[0]?.competitors || [];
+          const keys = competitors.map(item => normalize(item.team?.displayName || item.team?.name || "")).sort();
+          return keys.length === teamKeys.length && keys.every((key, index) => key === teamKeys[index]);
+        });
+        const dateKey = matchDateKey(match.date, match.year);
+        const event = candidates.find(candidate =>
+          candidate.date?.slice(0, 10) === dateKey ||
+          candidate.competitions?.[0]?.date?.slice(0, 10) === dateKey
+        ) || (candidates.length === 1 ? candidates[0] : null);
+        if (!event) throw new Error(`Impossible de retrouver ${match.team} – ${match.opponent} dans l’archive ESPN.`);
+
+        let request = matchDetailsCache.get(event.id);
+        if (!request) {
+          request = fetch(`${espnBase}summary?event=${encodeURIComponent(event.id)}`)
+            .then(response => {
+              if (!response.ok) throw new Error(`Impossible de charger les compositions (HTTP ${response.status}).`);
+              return response.json();
+            })
+            .then(matchDetailsFromSummary);
+          matchDetailsCache.set(event.id, request);
+        }
+        try {
+          return await request;
+        } catch (error) {
+          matchDetailsCache.delete(event.id);
+          throw error;
+        }
+      }
+
+      function appendPlayerGroup(teamElement, title, players) {
+        const group = document.createElement("section");
+        group.className = "player-group";
+        const heading = document.createElement("h6");
+        heading.className = "player-group-title";
+        heading.textContent = `${title} (${players.length})`;
+        group.append(heading);
+        if (players.length) {
+          const list = document.createElement("ul");
+          list.className = "player-list";
+          for (const player of players) {
+            const item = document.createElement("li");
+            const number = document.createElement("span");
+            number.className = "player-number";
+            number.textContent = player.number ? `#${player.number} ` : "";
+            item.append(number, document.createTextNode(player.name));
+            list.append(item);
+          }
+          group.append(list);
+        } else {
+          const empty = document.createElement("p");
+          empty.className = "match-detail-note";
+          empty.textContent = "Aucun joueur renseigné.";
+          group.append(empty);
+        }
+        teamElement.append(group);
+      }
+
+      function appendMatchVideoLinks(container, match) {
+        const section = document.createElement("section");
+        section.className = "match-video-section";
+        const heading = document.createElement("h5");
+        heading.className = "match-video-title";
+        heading.textContent = "Résumé vidéo";
+        const links = document.createElement("div");
+        links.className = "match-video-links";
+        const video = matchVideoCatalog.get(matchVideoKey(match));
+        if (video && /^[A-Za-z0-9_-]{11}$/.test(video.id) &&
+            Number.isFinite(video.durationSeconds) && video.durationSeconds > 0 && video.durationSeconds <= 900) {
+          const playButton = document.createElement("button");
+          playButton.className = "match-video-link match-video-play";
+          playButton.type = "button";
+          playButton.textContent = `Lire dans le site · ${formatVideoDuration(video.durationSeconds)}`;
+          playButton.setAttribute("aria-label", `Lire le résumé vidéo de ${match.team} – ${match.opponent} ${match.year} dans le site`);
+          playButton.addEventListener("click", () => openMatchVideo(match, video));
+          links.append(playButton);
+        }
+        const searches = [
+          {
+            label: "FIFA",
+            query: `${match.year} FIFA World Cup ${match.team} ${match.opponent} highlights`,
+            url: "https://www.youtube.com/@FIFA/search"
+          },
+          {
+            label: "L’Équipe",
+            query: `Résumé ${match.team} ${match.opponent} Coupe du monde ${match.year}`,
+            url: "https://www.youtube.com/@lequipe/search"
+          }
+        ];
+        for (const search of searches) {
+          const link = document.createElement("a");
+          link.className = "match-video-link";
+          link.href = `${search.url}?query=${encodeURIComponent(search.query)}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = `Rechercher sur ${search.label}`;
+          link.setAttribute("aria-label", `Rechercher le résumé de ${match.team} – ${match.opponent} ${match.year} sur ${search.label}`);
+          links.append(link);
+        }
+        section.append(heading, links);
+        container.append(section);
+        return section;
+      }
+
+      function renderMatchDetails(container, details) {
+        const videoLinks = container.querySelector(".match-video-section");
+        container.replaceChildren();
+        if (details.teams.length) {
+          const teamGrid = document.createElement("div");
+          teamGrid.className = "match-team-grid";
+          for (const team of details.teams) {
+            const teamElement = document.createElement("section");
+            teamElement.className = "match-team";
+            const heading = document.createElement("h5");
+            heading.className = "match-team-name";
+            heading.textContent = team.name;
+            teamElement.append(heading);
+            appendPlayerGroup(teamElement, "Titulaires", team.players.filter(player => player.starter));
+            appendPlayerGroup(teamElement, "Remplaçants entrés", team.players.filter(player => !player.starter && player.entered));
+            appendPlayerGroup(teamElement, "Remplaçants non utilisés", team.players.filter(player => !player.starter && !player.entered));
+            teamGrid.append(teamElement);
+          }
+          container.append(teamGrid);
+        } else {
+          const unavailable = document.createElement("p");
+          unavailable.className = "match-detail-note";
+          unavailable.textContent = "Aucune composition n’est disponible dans l’archive pour ce match.";
+          container.append(unavailable);
+        }
+
+        const goalSection = document.createElement("section");
+        goalSection.className = "goal-section";
+        const goalHeading = document.createElement("h5");
+        goalHeading.className = "goal-title";
+        goalHeading.textContent = `Buteurs (${details.goals.length})`;
+        goalSection.append(goalHeading);
+        if (details.goals.length) {
+          const goalList = document.createElement("ul");
+          goalList.className = "goal-list";
+          for (const goal of details.goals) {
+            const item = document.createElement("li");
+            const minute = document.createElement("span");
+            minute.className = "goal-minute";
+            minute.textContent = goal.minute || "—";
+            item.append(minute, document.createTextNode(` · ${goal.scorer}`));
+            if (goal.ownGoal) item.append(document.createTextNode(` · c.s.c.${goal.team ? ` pour ${goal.team}` : ""}`));
+            else if (goal.team) item.append(document.createTextNode(` (${goal.team})`));
+            if (!goal.ownGoal && goal.penalty) item.append(document.createTextNode(" · penalty"));
+            goalList.append(item);
+          }
+          goalSection.append(goalList);
+        } else {
+          const empty = document.createElement("p");
+          empty.className = "match-detail-note";
+          empty.textContent = "Aucun but renseigné pour ce match.";
+          goalSection.append(empty);
+        }
+        container.append(goalSection);
+        if (videoLinks) container.append(videoLinks);
+      }
+
+      function setMatchToggleExpanded(button, expanded) {
+        button.setAttribute("aria-expanded", String(expanded));
+        const action = button.querySelector(".match-action");
+        if (action) action.textContent = expanded ? "Masquer les détails" : "Afficher les détails et les résumés vidéo";
+      }
+
+      async function toggleMatchDetails(button, detailsPanel, match) {
+        if (button.getAttribute("aria-expanded") === "true") {
+          setMatchToggleExpanded(button, false);
+          detailsPanel.hidden = true;
+          return;
+        }
+        for (const openButton of matchList.querySelectorAll(".match-toggle[aria-expanded='true']")) {
+          setMatchToggleExpanded(openButton, false);
+          openButton.nextElementSibling.hidden = true;
+        }
+        setMatchToggleExpanded(button, true);
+        detailsPanel.hidden = false;
+        if (button.dataset.loaded === "true") return;
+
+        detailsPanel.replaceChildren();
+        appendMatchVideoLinks(detailsPanel, match);
+        const status = document.createElement("p");
+        status.className = "match-detail-note";
+        status.setAttribute("role", "status");
+        status.textContent = "Chargement des compositions et des buteurs…";
+        detailsPanel.append(status);
+        try {
+          const details = await detailsForMatch(match);
+          renderMatchDetails(detailsPanel, details);
+          button.dataset.loaded = "true";
+        } catch (error) {
+          console.error(error);
+          status.textContent = `Détails indisponibles : ${error.message}`;
+        }
+      }
+
       async function loadEditions() {
         const results = await Promise.all(editions.map(async ([year, folder]) => {
-          const response = await fetch(`${sourceBase}${folder}/cup.txt`);
+          const finalsRequest = year >= 1986
+            ? fetch(`${sourceBase}${folder}/cup_finals.txt`)
+            : Promise.resolve(null);
+          const [response, finalsResponse] = await Promise.all([
+            fetch(`${sourceBase}${folder}/cup.txt`),
+            finalsRequest
+          ]);
           if (!response.ok) throw new Error(`Impossible de charger l’édition ${year} (HTTP ${response.status}).`);
-          const teams = extractTeams(await response.text());
+          if (finalsResponse && !finalsResponse.ok) {
+            throw new Error(`Impossible de charger les phases finales de l’édition ${year} (HTTP ${finalsResponse.status}).`);
+          }
+          const text = await response.text();
+          const teams = extractTeams(text);
+          const finalsText = finalsResponse ? await finalsResponse.text() : "";
+          const matches = [...extractMatches(text), ...extractMatches(finalsText)];
           const withdrewBeforeTheTournament = year === 1950 ? new Set(["France", "India"]) : new Set();
-          return { year, teams: teams.filter(team => !withdrewBeforeTheTournament.has(team)) };
+          return { year, teams: teams.filter(team => !withdrewBeforeTheTournament.has(team)), matches };
         }));
 
-        for (const { year, teams } of results) {
+        for (const { year, teams, matches } of results) {
           for (const team of teams) {
             const key = normalize(team);
             if (!key) continue;
-            if (!countryRecords.has(key)) countryRecords.set(key, { name: team, appearances: [] });
+            if (!countryRecords.has(key)) countryRecords.set(key, { name: team, appearances: [], matches: [] });
             const record = countryRecords.get(key);
             record.appearances.push({ year, team });
+          }
+          for (const match of matches) {
+            for (const [team, opponent, score, opponentScore, penaltyScore, opponentPenaltyScore] of [
+              [match.home, match.away, match.homeScore, match.awayScore, match.penaltyHome, match.penaltyAway],
+              [match.away, match.home, match.awayScore, match.homeScore, match.penaltyAway, match.penaltyHome]
+            ]) {
+              const key = normalize(team);
+              if (!key) continue;
+              if (!countryRecords.has(key)) countryRecords.set(key, { name: team, appearances: [], matches: [] });
+              const record = countryRecords.get(key);
+              if (!record.appearances.some(appearance => appearance.year === year && appearance.team === team)) {
+                record.appearances.push({ year, team });
+              }
+              record.matches.push({
+                year,
+                team,
+                opponent,
+                score: `${score}–${opponentScore}${penaltyScore ? ` (${penaltyScore}–${opponentPenaltyScore} t.a.b.)` : ""}`,
+                date: match.date,
+                stage: localizeStage(match.stage),
+                venue: match.venue
+              });
+            }
           }
         }
       }
@@ -634,10 +1356,16 @@
             .filter(appearance => appearance.year === year)
             .map(appearance => appearance.team))];
           const item = document.createElement("li");
-          item.className = "year-chip";
+          const button = document.createElement("button");
+          button.className = "year-chip";
+          button.type = "button";
+          button.setAttribute("aria-pressed", "false");
+          button.dataset.year = String(year);
           const hasAlternateTeamName = teams.some(team => plainName(team) !== plainName(canonicalName));
-          item.textContent = hasAlternateTeamName ? `${year} · ${teams.join(" / ")}` : year;
-          item.title = `${teams.join(" / ")} · Coupe du monde ${year}`;
+          button.textContent = hasAlternateTeamName ? `${year} · ${teams.join(" / ")}` : year;
+          button.title = `${teams.join(" / ")} · Coupe du monde ${year} · Cliquer pour voir les matchs`;
+          button.addEventListener("click", () => displayMatches(record, year));
+          item.append(button);
           historyList.append(item);
         }
         yearRange.textContent = sortedYears.length ? `${sortedYears[0]}–${sortedYears[sortedYears.length - 1]}` : "";
@@ -649,7 +1377,54 @@
           ? "Les équipes historiques sont regroupées sous leur territoire actuel. Les noms d’équipe sont précisés à côté des années."
           : "";
         historyNote.hidden = !includesHistoricNames;
+        matchesPanel.hidden = false;
+        matchesTitle.textContent = "Matchs joués";
+        matchList.replaceChildren();
+        matchesEmpty.textContent = "Cliquez sur une édition pour consulter les matchs de cette nation.";
+        matchesEmpty.hidden = false;
         map.closePopup();
+      }
+
+      function displayMatches(record, year) {
+        matchesTitle.textContent = `Matchs joués · ${year}`;
+        matchList.replaceChildren();
+        const matches = record.matches.filter(match => match.year === year);
+        for (const match of matches) {
+          const item = document.createElement("li");
+          item.className = "match-item";
+          const button = document.createElement("button");
+          button.className = "match-toggle";
+          button.type = "button";
+          button.setAttribute("aria-expanded", "false");
+          const score = document.createElement("p");
+          score.className = "match-score";
+          score.textContent = `${match.team} ${match.score} ${match.opponent}`;
+          const meta = document.createElement("p");
+          meta.className = "match-meta";
+          meta.textContent = [
+            formatMatchDate(match.date, year),
+            match.stage,
+            match.venue
+          ].filter(Boolean).join(" · ");
+          const action = document.createElement("span");
+          action.className = "match-action";
+          action.textContent = "Afficher les détails et les résumés vidéo";
+          button.append(score, meta, action);
+          const details = document.createElement("div");
+          details.className = "match-details";
+          details.setAttribute("aria-live", "polite");
+          details.hidden = true;
+          button.addEventListener("click", () => toggleMatchDetails(button, details, match));
+          item.append(button, details);
+          matchList.append(item);
+        }
+        matchesEmpty.textContent = matches.length
+          ? ""
+          : "Aucun résultat de match n’est disponible pour cette édition.";
+        matchesEmpty.hidden = matches.length > 0;
+        for (const button of historyList.querySelectorAll(".year-chip")) {
+          button.setAttribute("aria-pressed", String(Number(button.dataset.year) === year));
+        }
       }
 
       function handleFeature(feature, layer) {
@@ -724,6 +1499,9 @@
         historyList.replaceChildren();
         yearRange.textContent = "";
         historyNote.hidden = true;
+        matchesPanel.hidden = true;
+        matchList.replaceChildren();
+        matchesEmpty.textContent = "";
         emptyState.hidden = false;
       });
 
